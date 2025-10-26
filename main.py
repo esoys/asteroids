@@ -34,8 +34,6 @@ Screen height: {SCREEN_HEIGHT}
 
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
-    # shot = Shot(player.position.x, player.position.y)
-
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -50,6 +48,11 @@ Screen height: {SCREEN_HEIGHT}
                 print("Game over!")
                 pygame.QUIT
                 return
+
+            for shot in shots:
+                if ast.check_collision(shot):
+                    shot.kill()
+                    ast.split()
 
         for draw in drawable:
             draw.draw(screen)
