@@ -3,6 +3,7 @@ from constants import *
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 
 
 def main():
@@ -26,9 +27,14 @@ Screen height: {SCREEN_HEIGHT}
     Asteroid.containers = (asteroid, updatable, drawable)
     AsteroidField.containers = updatable
 
+    shots = pygame.sprite.Group()
+    Shot.containers = (shots, updatable, drawable)
+
     asteroidfield = AsteroidField()
 
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+
+    # shot = Shot(player.position.x, player.position.y)
 
     while True:
         for event in pygame.event.get():
@@ -38,6 +44,12 @@ Screen height: {SCREEN_HEIGHT}
         screen.fill((0, 0, 0))
 
         updatable.update(dt)
+
+        for ast in asteroid:
+            if ast.check_collision(player):
+                print("Game over!")
+                pygame.QUIT
+                return
 
         for draw in drawable:
             draw.draw(screen)
